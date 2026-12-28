@@ -145,18 +145,26 @@ dialog{padding-bottom:env(safe-area-inset-bottom,0px)!important}dialog::backdrop
 .barra-fija h2{font-size:17px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .barra-fija p{font-size:14px;line-height:1.35;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .barra-fija button{background:none;padding:0 8px;font-size:15px;font-weight:700;color:var(--fuerte)}.barra-fija .x,.x{width:44px;padding:0;background:none;color:var(--ink)}.x svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.ficha-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ficha-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
 #foto-ficha{position:relative;min-height:252px;border-radius:20px;overflow:hidden;background:var(--tint)}
 #foto-ficha .tren{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#foto-ficha .tren::-webkit-scrollbar{display:none}
 #foto-ficha img,#foto-ficha .hueco{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;border-radius:0}
 #foto-ficha button{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:22px;padding:0;background:#fff;color:#1c1820;box-shadow:0 2px 8px #0005}#foto-ficha button svg{width:22px;height:22px}
-.mos{display:grid;gap:8px;grid-auto-rows:minmax(57px,auto)}.mos div{background:var(--tint);border-radius:16px;padding:9px 13px;display:grid;align-content:center}
-.mos span{font-size:13px;line-height:1.3;color:var(--soft)}.mos b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.mos{display:grid;gap:13px;align-content:center}
+.mos span{font-size:13px;line-height:1.3;color:var(--soft)}.mos span,.mos b{display:block}.mos b{font-size:15.500px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
 .cuerpo{padding:18px 20px 28px;display:grid;gap:18px}
 .cuerpo h3{font-size:18px;margin-bottom:8px}
-.gusta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gusta button{min-height:48px;padding:6px 4px;font-size:15px;line-height:1.2}
-.gusta .pend{grid-column:1/4}
-.gusta [aria-pressed=true]{background:var(--vino);color:#fff}
+.gusta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--tint);border-radius:15px;padding:4px}.gusta button{min-height:44px;padding:4px 2px;font-size:15px;line-height:1.2;background:none;color:var(--soft);border-radius:12px}
+.pend{display:flex;margin:6px auto 0;background:none;color:var(--soft);font-size:15px}.pend[aria-pressed=true]{background:var(--vino);color:#fff}
+.gusta [aria-pressed=true]{background:light-dark(#fff,#4a4150);color:var(--fuerte);box-shadow:0 1px 4px #0002}
+.solapas{display:grid;grid-template-columns:auto auto auto;border-bottom:1px solid var(--line)}
+.solapas button{background:none;border-radius:0;padding:8px 2px;margin-bottom:-1px;font-size:15px;color:var(--soft);border-bottom:2px solid transparent;white-space:nowrap}
+.solapas [aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--fuerte)}
+.hoja{display:grid;gap:20px;align-content:start;min-height:300px}.hoja .eje:first-child{margin-top:0}
+.toma{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.toma b{font-weight:600}.toma p{color:var(--soft);font-size:15px;overflow-wrap:anywhere}.toma button{background:none;color:var(--fuerte);font-size:15px;padding:0 0 0 10px}
+#f-toma{display:grid;gap:12px;background:var(--tint);border-radius:18px;padding:16px;margin:12px 0}#f-toma label{display:grid;gap:4px;font-size:15px}#f-toma .gusta{background:var(--bg)}#f-toma .gusta [aria-pressed=true]{background:var(--vino);color:#fff}
+#f-toma input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}#f-toma .pie{display:flex;gap:8px;flex-wrap:wrap}#f-toma .pie button{flex:1 1 90px;background:var(--bg)}#f-toma .pie .fuerte{background:var(--vino)}
 #quien{display:grid;gap:4px;font-weight:600}#quien input{font-weight:400}
 dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:7px 12px;margin:0}dt{color:var(--soft)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .afin{background:var(--tint);border-radius:14px;padding:12px 15px;font-weight:600}
@@ -292,7 +300,7 @@ const varietal=v=>v.varietal||((v.uvas||[]).length>1?'Blend':(v.uvas||[])[0])||'
 const migrar=v=>({...v,estado:v.estado??({si:2,no:1}[v.veredicto]||'sin'),recomendo:v.recomendo||''});
 const nombreEstado=e=>e==='pend'?'Por probar':(PUNTOS.find(p=>p[0]===e)||[0,'Sin puntuar'])[1];
 
-const S={q:'',f:'todos',vt:'',pv:'',o:'v',abierto:null};
+const S={q:'',f:'todos',vt:'',pv:'',o:'v',abierto:null,tab:'como',tabDe:null,toma:null};
 let vinos=[],retrato=null,cargado=false,col=null,docPerfil=null,assets=null,sample=null,lim=null,ctl=null,trabajo=null,colas={},tAviso;
 
 /* ---------- datos ---------- */
@@ -518,12 +526,57 @@ function pintarLista(){
    :!GRUPOS[S.o]?l.map(tarjeta).join('')
    :(([f,k])=>contar(l,f,k).sort((a,b)=>S.o==='b'?c(a.t,b.t):S.o==='p'?RANGO.indexOf(a.k)-RANGO.indexOf(b.k):b.n-a.n).map(e=>`<section class="grupo"><h2>${esc(e.t)} <small>${e.n}</small></h2>${l.filter(v=>k(f(v))===e.k).map(tarjeta).join('')}</section>`).join(''))(GRUPOS[S.o]);
 }
+/* ---------- historial: cada toma tiene fecha, puntaje y nota; el puntaje del vino es el de la más reciente ---------- */
+const dia=d=>{const x=d?new Date(d):new Date;return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const esDia=f=>/^\d{4}-\d{2}-\d{2}$/.test(f);
+const verDia=f=>{const[a,m,d]=f.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})};
+/* los vinos puntuados antes de que hubiera historial empiezan con una toma en la fecha en que se cargaron */
+const tomasDe=v=>Array.isArray(v.tomas)?v.tomas.filter(t=>t&&esDia(t.fecha)&&[1,2,3].includes(t.puntaje)):v.estado>0?[{id:'inicial',fecha:dia(v.creado),puntaje:v.estado,nota:''}]:[];
+const enOrden=l=>l.map((t,i)=>[t,i]).sort((a,b)=>b[0].fecha.localeCompare(a[0].fecha)||b[1]-a[1]).map(x=>x[0]);
+const idToma=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function guardarTomas(v,l,estado){
+  const u=enOrden(l)[0],e=estado??(u?u.puntaje:v.estado==='pend'?'pend':'sin');
+  guardar(v.id,{tomas:l,estado:e}).catch(fallo);pintarPuntaje(v.id);pintarHistorial(v.id);
+}
+function pintarPuntaje(id){
+  const v=vinos.find(w=>w.id===id);if(!v||S.abierto!==id)return;
+  $('ficha').querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v.estado)));
+  const p=$('quien');if(p)p.hidden=v.estado!=='pend'&&!v.recomendo;
+}
 function puntuar(id,x){
-  const v=vinos.find(w=>w.id===id);if(!v)return;
-  const n=x==='pend'?'pend':Number(x),e=v.estado===n?'sin':n;
-  $('ficha').querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(e)));
-  const p=$('quien');if(p){p.hidden=e!=='pend'&&!v.recomendo;if(e==='pend')$('recomendo').focus()}
-  guardar(id,{estado:e}).catch(fallo);
+  const v=vinos.find(w=>w.id===id);if(!v)return;const l=tomasDe(v),u=enOrden(l)[0];
+  if(x==='pend'){guardarTomas(v,l,v.estado==='pend'?(u?u.puntaje:'sin'):'pend');if(v.estado!=='pend'&&!$('quien').hidden)$('recomendo').focus();return}
+  const n=Number(x),hoy=dia(),deHoy=enOrden(l).find(t=>t.fecha===hoy);
+  if(v.estado===n){
+    /* tocar de nuevo deshace el puntaje de hoy; los anteriores se borran desde el historial */
+    if(deHoy&&deHoy===u&&!deHoy.nota)guardarTomas(v,l.filter(t=>t!==deHoy));
+    else avisar('Para borrar un puntaje anterior, entrá a “Notas e historial”.');
+    return;
+  }
+  if(deHoy)guardarTomas(v,l.map(t=>t===deHoy?{...t,puntaje:n}:t),n);
+  else guardarTomas(v,[...l,{id:idToma(),fecha:hoy,puntaje:n,nota:''}],n);
+}
+function pintarHistorial(id){
+  const H=$('historial'),v=vinos.find(w=>w.id===id);if(!H||!v||S.abierto!==id)return;
+  const l=enOrden(tomasDe(v)),b=S.toma;
+  const form=b?`<form id="f-toma"><label>Fecha<input id="t-fecha" type="date" max="${dia()}" value="${esc(b.fecha)}" required></label>
+   <div class="gusta" role="group" aria-label="Puntaje de esta toma">${PUNTOS.map(([n,t])=>`<button type="button" data-t="${n}" aria-pressed="${b.puntaje===n}">${t}</button>`).join('')}</div>
+   <label>Nota de esta toma<input id="t-nota" value="${esc(b.nota)}" maxlength="300" placeholder="Opcional" autocomplete="off"></label>
+   <div class="pie"><button class="fuerte">Guardar</button><button type="button" data-a="toma-no">Cancelar</button>${b.id?'<button type="button" data-a="toma-borrar">Borrar</button>':''}</div></form>`:'';
+  H.innerHTML=`${b&&!b.id?form:'<button data-a="toma-nueva">Agregar una toma</button>'}
+   ${l.length?l.map(t=>b?.id===t.id?form:`<div class="toma"><div><b>${nombreEstado(t.puntaje)}</b><p>${verDia(t.fecha)}</p>${t.nota?`<p>${esc(t.nota)}</p>`:''}</div><button data-a="toma-editar" data-t-id="${esc(t.id)}" aria-label="Editar la toma del ${verDia(t.fecha)}">Editar</button></div>`).join(''):b?'':'<p class="nota" style="margin-top:12px">Todavía no registraste ninguna. Al puntuar el vino se suma una con la fecha de hoy.</p>'}
+   ${l.length>1?'<p class="nota" style="margin-top:12px">En tu lista y tu perfil cuenta el puntaje de la toma más reciente.</p>':''}`;
+}
+function guardarToma(){
+  const v=vinos.find(w=>w.id===S.abierto),b=S.toma;if(!v||!b)return;const f=$('t-fecha').value;
+  if(!esDia(f)||f>dia()){avisar('Elegí una fecha de hoy o anterior.');return}
+  if(!b.puntaje){avisar('Elegí qué te pareció esa vez.');return}
+  const t={id:b.id||idToma(),fecha:f,puntaje:b.puntaje,nota:txt($('t-nota').value,300)},l=tomasDe(v);S.toma=null;
+  guardarTomas(v,b.id?l.map(x=>x.id===b.id?t:x):[...l,t]);
+}
+function solapa(k,foco){
+  S.tab=k;document.querySelectorAll('#ficha [data-tab]').forEach(b=>{const e=b.dataset.tab===k;b.setAttribute('aria-selected',e);b.tabIndex=e?0:-1;if(e&&foco)b.focus()});
+  document.querySelectorAll('#ficha .hoja').forEach(h=>h.hidden=h.id!=='h-'+k);
 }
 
 /* ---------- perfil ---------- */
@@ -679,21 +732,27 @@ function descartarReco(i){const x=reco?.items?.[i];if(x)guardarReco({...reco,ite
 /* ---------- ficha ---------- */
 const barra=(v,a,t,der)=>`<div class="barra-fija"><button class="x" data-a="${a}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div><h2>${esc(v.nombre||v.bodega)}</h2><p>${esc([varietal(v),v.nombre?v.bodega:'',v.anada].filter(Boolean).join(' · '))}</p></div>${der}</div>`;
 function abrir(id){
-  const v=vinos.find(x=>x.id===id);if(!v)return;S.abierto=id;const D=$('ficha'),af=v.estado>0?'':afinidad(v);
+  const v=vinos.find(x=>x.id===id);if(!v)return;S.abierto=id;if(S.tabDe!==id){S.tabDe=id;S.tab='como';S.toma=null}const D=$('ficha'),af=v.estado>0?'':afinidad(v);
   const fila=(t,x)=>x?`<dt>${t}</dt><dd>${esc(x)}</dd>`:'';
   D.classList.remove('editando');
   D.innerHTML=`${barra(v,'cerrar','Cerrar','<button data-a="editar">Editar</button>')}
   <div class="cuerpo"><div class="ficha-top"><div id="foto-ficha"></div><div class="mos">${[['Tipo',v.tipo],['Varietal',varietal(v)],['Bodega',v.bodega],['Zona',v.region]].map(([t,x])=>`<div><span>${t}</span><b>${esc(x||'Sin dato')}</b></div>`).join('')}</div></div>${af?`<p class="afin">${esc(af)}</p>`:''}
-  <div><h3>¿Qué te pareció?</h3><div class="gusta">${PUNTOS.map(([n,t])=>`<button data-v="${n}" data-id="${esc(id)}" aria-pressed="${v.estado===n}">${t}</button>`).join('')}<button class="pend" data-v="pend" data-id="${esc(id)}" aria-pressed="${v.estado==='pend'}">Por probar</button></div></div>
+  <div><div class="gusta" role="group" aria-label="¿Qué te pareció?">${PUNTOS.map(([n,t])=>`<button data-v="${n}" data-id="${esc(id)}" aria-pressed="${v.estado===n}">${t}</button>`).join('')}</div><button class="pend" data-v="pend" data-id="${esc(id)}" aria-pressed="${v.estado==='pend'}">Por probar</button></div>
   <label id="quien" ${v.estado==='pend'||v.recomendo?'':'hidden'}>¿Quién te lo recomendó?<input id="recomendo" value="${esc(v.recomendo)}" placeholder="Nombre, vinoteca, restaurante" autocomplete="off"></label>
   ${v.buscado||trabajo?.id===id?'':sample?'<p class="nota">Todavía faltan los datos de Internet.</p>':''}
   ${v.buscado||trabajo?.id===id?'':'<button class="fuerte" data-a="editar">'+(sample?'Revisar el nombre y buscar':'Completar los datos')+'</button>'}
-  ${EJES.some(([k])=>v[k]!=null)?`<div><h3>Cómo es</h3>${EJES.map(([k,t,a,b])=>v[k]==null?'':`<div class="eje"><b>${t}</b><div class="via" role="img" aria-label="${t}: ${v[k]} de 5"><i style="left:${(v[k]-1)*25}%"></i></div><div class="ext"><span>${a}</span><span>${b}</span></div></div>`).join('')}</div>`:''}
+  <div class="solapas" role="tablist" aria-label="Detalles del vino">${[['como','Cómo es'],['tecnica','Ficha técnica'],['notas','Notas e historial']].map(([k,t])=>`<button role="tab" id="s-${k}" data-tab="${k}" aria-controls="h-${k}">${t}</button>`).join('')}</div>
+  <div class="hoja" id="h-como" role="tabpanel" aria-labelledby="s-como">
+  ${EJES.some(([k])=>v[k]!=null)?`<div>${EJES.map(([k,t,a,b])=>v[k]==null?'':`<div class="eje"><b>${t}</b><div class="via" role="img" aria-label="${t}: ${v[k]} de 5"><i style="left:${(v[k]-1)*25}%"></i></div><div class="ext"><span>${a}</span><span>${b}</span></div></div>`).join('')}</div>`:'<p class="nota">Todavía no hay datos de estilo para este vino.</p>'}</div>
+  <div class="hoja" id="h-tecnica" role="tabpanel" aria-labelledby="s-tecnica" hidden>
   ${v.descripcion?`<p>${esc(v.descripcion)}</p>`:''}
   <dl>${fila('Uvas',(v.uvas||[]).join(', '))}${fila('Añada',v.anada)}${fila('País',v.pais)}${fila('Alcohol',v.alcohol)}${fila('Crianza',v.crianza)}${fila('Servir a',v.servicio)}${fila('Aromas',(v.aromas||[]).join(', '))}${fila('Va con',(v.maridaje||[]).join(', '))}</dl>
-  <label><h3>Mis notas</h3><textarea id="nota" rows="3" placeholder="Con quién, con qué comida, qué te pareció">${esc(v.nota)}</textarea></label>
   ${(v.fuentes||[]).length?`<div><h3>Fuentes</h3><ul>${v.fuentes.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titulo||s.url)}</a></li>`).join('')}</ul></div>`:'<p class="nota">Estos datos no tienen una fuente web. Verificalos antes de confiar en ellos.</p>'}
-  ${v.buscado?'<button data-a="editar">'+(sample?'¿No es este vino? Corregir y buscar':'Corregir los datos')+'</button>':''}</div>`;
+  ${v.buscado?'<button data-a="editar">'+(sample?'¿No es este vino? Corregir y buscar':'Corregir los datos')+'</button>':''}</div>
+  <div class="hoja" id="h-notas" role="tabpanel" aria-labelledby="s-notas" hidden>
+  <label><h3>Notas</h3><textarea id="nota" rows="3" placeholder="Con quién, con qué comida, qué te pareció">${esc(v.nota)}</textarea></label>
+  <div><h3>Historial</h3><div id="historial"></div></div></div></div>`;
+  solapa(S.tab);pintarHistorial(id);
   pintarFotos(id);if(!D.open)D.showModal();D.scrollTop=0;
 }
 /* modo edición: reemplaza la ficha; la barra pasa a Cancelar y Guardar */
@@ -761,10 +820,12 @@ addEventListener('hashchange',()=>{ruta();pintar();scrollTo(0,0)});
 $('foto-camara').onchange=e=>conFoto(e.target);$('foto-carrete').onchange=e=>conFoto(e.target);
 $('manual').onsubmit=e=>{e.preventDefault();const n=txt($('nombre-manual').value,150);if(!n||trabajo)return;$('nombre-manual').value='';trabajo={base:base({nombre:n})};correr()};
 $('buscar').oninput=e=>{S.q=e.target.value;pintarLista()};$('varietal').onchange=e=>{S.vt=e.target.value;pintarLista()};$('orden').onchange=e=>ordenar(e.target.value);
-$('ficha').addEventListener('close',()=>{guardarNota();S.abierto=null});
+$('ficha').addEventListener('close',()=>{guardarNota();S.abierto=S.tabDe=S.toma=null});
+$('ficha').addEventListener('input',e=>{if(!S.toma)return;if(e.target.id==='t-fecha')S.toma.fecha=e.target.value;if(e.target.id==='t-nota')S.toma.nota=e.target.value});
+$('ficha').addEventListener('keydown',e=>{const b=e.target.closest('[data-tab]'),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!b||!d)return;e.preventDefault();const t=['como','tecnica','notas'];solapa(t[(t.indexOf(S.tab)+d+3)%3],true)});
 $('ficha').addEventListener('click',e=>{if(e.target===$('ficha')&&!enEdicion())$('ficha').close()});
 $('ficha').addEventListener('input',e=>{if(e.target.id==='nota'||e.target.id==='recomendo'){clearTimeout(tNota);tNota=setTimeout(guardarNota,900)}});
-$('ficha').addEventListener('submit',async e=>{e.preventDefault();const x=await guardarEdicion();if(x)abrir(x.id)});
+$('ficha').addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='f-toma'){guardarToma();return}const x=await guardarEdicion();if(x)abrir(x.id)});
 $('ficha').addEventListener('cancel',e=>{if(e.target===$('ficha')&&enEdicion()){e.preventDefault();abrir(S.abierto)}});
 $('dlg-fotos').addEventListener('click',e=>{if(e.target===$('dlg-fotos'))$('dlg-fotos').close()});
 $('dlg-fotos').addEventListener('change',e=>{const c=e.target.id==='f-etiqueta'?'etiqueta':e.target.id==='f-botella'?'botella':'';if(!c)return;const f=e.target.files[0];e.target.value='';if(f)fotoFicha(f,c)});
@@ -783,6 +844,12 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(b.dataset.pv!=null){S.pv=b.dataset.pv;pintarPerfil();[...document.querySelectorAll('[data-pv]')].find(x=>x.dataset.pv===S.pv)?.focus({preventScroll:true})}
   else if(b.dataset.v)puntuar(b.dataset.id,b.dataset.v);
+  else if(b.dataset.tab)solapa(b.dataset.tab);
+  else if(b.dataset.t&&S.toma){S.toma.puntaje=+b.dataset.t;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(a==='toma-nueva'){S.toma={id:null,fecha:dia(),puntaje:null,nota:''};pintarHistorial(S.abierto)}
+  else if(a==='toma-editar'){const t=tomasDe(vinos.find(v=>v.id===S.abierto)).find(t=>t.id===b.dataset.tId);if(t){S.toma={...t};pintarHistorial(S.abierto)}}
+  else if(a==='toma-no'){S.toma=null;pintarHistorial(S.abierto)}
+  else if(a==='toma-borrar'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='¿Borrar?';return}const v=vinos.find(v=>v.id===S.abierto),x=S.toma?.id;S.toma=null;if(v)guardarTomas(v,tomasDe(v).filter(t=>t.id!==x))}
   else if(b.classList.contains('abrir'))abrir(b.dataset.id);
   else if(a==='cerrar')$('ficha').close();
   else if(b.dataset.o)ordenar(b.dataset.o);
