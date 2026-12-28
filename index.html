@@ -42,7 +42,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 #fijo{background:var(--tint);border-radius:14px;padding:12px 15px;margin-bottom:14px}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filtros button{padding:6px 14px;font-size:15px}
 .filtros [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grupo{margin-top:26px}.grupo h2{font-size:21px;margin-bottom:4px}.grupo small{font-size:15px;font-weight:500;color:var(--soft);margin-left:4px}
+.grupo.tipo{margin-top:34px}.grupo.tipo:first-child{margin-top:22px}.tipo>h2{font-size:25px;letter-spacing:-.02em;margin:0}.uva{margin-top:16px}.uva>h3{font-size:17px;color:var(--vino);margin-bottom:2px}.grupo{margin-top:26px}.grupo h2{font-size:21px;margin-bottom:4px}.grupo small{font-size:15px;font-weight:500;color:var(--soft);margin-left:4px}
 .fila{border-bottom:1px solid var(--line)}
 .fila .abrir{all:unset;box-sizing:border-box;width:100%;padding:11px 0;cursor:pointer;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center}
 .fila .abrir:focus-visible{outline:3px solid var(--fuerte);outline-offset:-2px;border-radius:14px}
@@ -603,6 +603,9 @@ const foto=v=>{const c=ordenFotos(v).find(c=>tiene(v,c));return c?img(v,c,mini(v
 const marca=v=>`<span class="marca ${v.estado>1?'':'gris'}">${nombreEstado(v.estado)}</span>`;
 /* "Rutini", "Rutini Wines" y "Bodega Rutini" son la misma bodega */
 const claveBodega=x=>norm(x).replace(/\b(bodegas?|wines?|winery|vinos|vinas?|vinedos)\b/g,' ').replace(/\b[ye]\b\s*$/,'').replace(/\s+/g,' ').trim()||norm(x);
+/* el tipo puede venir escrito de varias formas ("Vino tinto", "Espumante rosado"); acá se lleva a una sola */
+const CLASES=[['espum','Espumantes'],['tint','Tintos'],['blanc','Blancos'],['rosad','Rosados'],['naranj','Naranjos'],['dulc','Dulces']],ORDEN_T=['Tintos','Blancos','Rosados','Espumantes','Naranjos','Dulces','Otros','Sin tipo'];
+const claseDe=v=>{const t=norm(v.tipo);return!t?'Sin tipo':(CLASES.find(([k])=>t.includes(k))||[,'Otros'])[1]};
 const GRUPOS={v:[varietal,norm],b:[v=>v.bodega||'Sin bodega',claveBodega],p:[v=>nombreEstado(v.estado),norm]};
 const RANGO=['me encanto','me gusto','no me gusto','por probar','sin puntuar'];
 const tarjeta=v=>{
@@ -621,6 +624,7 @@ function pintarLista(){
    :!l.length&&S.f==='pend'&&!q&&!S.vt?'<div class="vacio"><h2>Nada pendiente</h2><p>Cuando te recomienden un vino, cargalo y tocá “Por probar” en su ficha. También podés sumar vinos desde Para vos.</p></div>'
    :!l.length?'<p class="vacio">Ningún vino coincide con esa búsqueda.</p>'
    :!GRUPOS[S.o]?l.map(tarjeta).join('')
+   :S.o==='v'?ORDEN_T.map(t=>{const lt=l.filter(v=>claseDe(v)===t);return!lt.length?'':`<section class="grupo tipo"><h2>${t} <small>${lt.length}</small></h2>${contar(lt,varietal,norm).sort((a,b)=>b.n-a.n).map(e=>`<section class="uva"><h3>${esc(e.t)} <small>${e.n}</small></h3>${lt.filter(v=>norm(varietal(v))===e.k).map(tarjeta).join('')}</section>`).join('')}</section>`}).join('')
    :(([f,k])=>contar(l,f,k).sort((a,b)=>S.o==='b'?c(a.t,b.t):S.o==='p'?RANGO.indexOf(a.k)-RANGO.indexOf(b.k):b.n-a.n).map(e=>`<section class="grupo"><h2>${esc(e.t)} <small>${e.n}</small></h2>${l.filter(v=>k(f(v))===e.k).map(tarjeta).join('')}</section>`).join(''))(GRUPOS[S.o]);
 }
 /* ---------- historial: cada toma tiene fecha, puntaje y nota; el puntaje del vino es el de la más reciente ---------- */
